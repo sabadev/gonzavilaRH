@@ -31,4 +31,8 @@ export class ConfigService {
     }
     return this.config.apiUrl;
   }
+
+  setApiUrl(url: string): void {
+    this.config = { apiUrl: url };
+  }
 }

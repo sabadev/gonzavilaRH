@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
 import { AttendanceGeneralReportComponent } from './attendance-general-report.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('AttendanceGeneralReportComponent', () => {
   let component: AttendanceGeneralReportComponent;
@@ -10,7 +11,10 @@ describe('AttendanceGeneralReportComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ AttendanceGeneralReportComponent ],
-      imports: [IonicModule.forRoot()]
+      imports: [
+        IonicModule.forRoot(),
+        HttpClientTestingModule
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(AttendanceGeneralReportComponent);

@@ -1,19 +1,35 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
-import { PayrollDetailComponent } from './payroll-detail.component';
+import { PayrollDetailsComponent } from './payroll-detail.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { RouterTestingModule } from '@angular/router/testing';
+import { ConfigService } from 'src/app/services/config.service';
 
-describe('PayrollDetailComponent', () => {
-  let component: PayrollDetailComponent;
-  let fixture: ComponentFixture<PayrollDetailComponent>;
+describe('PayrollDetailsComponent', () => {
+  let component: PayrollDetailsComponent;
+  let fixture: ComponentFixture<PayrollDetailsComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ PayrollDetailComponent ],
-      imports: [IonicModule.forRoot()]
+      declarations: [ PayrollDetailsComponent ],
+      imports: [
+        IonicModule.forRoot(),
+        HttpClientTestingModule,
+        RouterTestingModule
+      ],
+      providers: [
+        {
+          provide: ConfigService,
+          useValue: {
+            setApiUrl: () => {},
+            apiUrl: 'http://test-api.com'
+          }
+        }
+      ]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PayrollDetailComponent);
+    fixture = TestBed.createComponent(PayrollDetailsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));
